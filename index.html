@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todos pela Micaela — Campanha Solidária</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #ff5722;
+      --primary-dark: #e64a19;
+      --accent: #e91e63;
+      --success: #00c853;
+      --success-dark: #00a844;
+      --bg: #fff8f6;
+      --surface: #ffffff;
+      --surface-soft: #fff1ed;
+      --text: #1f2937;
+      --text-muted: #4b5563;
+      --border: #fed7aa;
+      --shadow: 0 12px 30px rgba(233, 30, 99, 0.10);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ff5722 0%, #e91e63 100%);
+      color: #ffffff;
+      padding: 44px 20px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -24px;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: var(--bg);
+      border-radius: 32px 32px 0 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 5vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.8vw, 1.15rem);
+      max-width: 620px;
+      margin: 0 auto 28px;
+      opacity: 0.96;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 26px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--accent);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-white:hover {
+      background: #fff5f8;
+    }
+
+    .btn-outline-white {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 18px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 87, 34, 0.12);
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    .card h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #111827;
+    }
+
+    .story-text p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-size: 1.02rem;
+    }
+
+    .story-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .alert-box {
+      background: #fff3e0;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin: 18px 0;
+      font-size: 0.96rem;
+      color: #7c2d12;
+    }
+
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .doc-card {
+      background: #f9fafb;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .doc-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 22px rgba(255, 87, 34, 0.14);
+    }
+
+    .doc-thumb-wrap {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .doc-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .doc-card:hover .doc-thumb-wrap img {
+      transform: scale(1.04);
+    }
+
+    .doc-zoom-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(17, 24, 39, 0.82);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .doc-info {
+      padding: 14px;
+    }
+
+    .doc-info h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .doc-info p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.88);
+      z-index: 999;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: #f3f4f6;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      text-align: center;
+      background: #111827;
+    }
+
+    .modal-body img {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 10px;
+    }
+
+    .modal-caption {
+      padding: 14px 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background: #ffffff;
+    }
+
+    .pix-highlight {
+      border: 2px solid var(--success);
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+    }
+
+    .no-raffle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0 12px;
+    }
+
+    @media (max-width: 520px) {
+      .amount-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .amount-chip {
+      background: #ffffff;
+      border: 2px solid #d1d5db;
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #1f2937;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .amount-chip:hover,
+    .amount-chip.active {
+      border-color: var(--success);
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .pix-box {
+      background: #ffffff;
+      border: 2px dashed #86efac;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .pix-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .pix-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6b7280;
+      font-weight: 700;
+    }
+
+    .pix-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #111827;
+      word-break: break-all;
+    }
+
+    .pix-hint {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 0.85rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .btn-pix {
+      width: 100%;
+      background: var(--success);
+      color: #ffffff;
+      font-size: 1.08rem;
+      padding: 16px;
+      box-shadow: 0 10px 22px rgba(0, 200, 83, 0.28);
+    }
+
+    .btn-pix:hover {
+      background: var(--success-dark);
+    }
+
+    .copy-feedback {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #059669;
+      margin-top: 12px;
+      min-height: 22px;
+      line-height: 1.45;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.15);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .char-counter {
+      text-align: right;
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #ff5722 0%, #e91e63 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(233, 30, 99, 0.24);
+    }
+
+    .btn-submit:hover {
+      opacity: 0.95;
+    }
+
+    .messages-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 26px 0 14px;
+      padding-top: 18px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    .messages-count {
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg-item {
+      background: #fafafa;
+      border: 1px solid #f1f5f9;
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 15px 16px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .msg-author {
+      font-weight: 800;
+      color: #111827;
+      font-size: 0.96rem;
+    }
+
+    .msg-badge {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .msg-text {
+      color: #374151;
+      font-size: 0.95rem;
+      white-space: pre-line;
+    }
+
+    .msg-date {
+      font-size: 0.76rem;
+      color: #9ca3af;
+      margin-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 44px;
+      color: #6b7280;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      background: #ffffff;
+    }
+
+    footer a {
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="badge">🧡 Ação Solidária • Cirurgia de Urgência</div>
+    <h1 id="campanha-titulo">Todos pela Micaela: Vamos juntos tirar essa dor da vida dela!</h1>
+    <p id="campanha-subtitulo">
+      Nossa amiga precisa realizar uma cirurgia de vesícula no particular antes que as crises se agravem. Qualquer valor faz a diferença!
+    </p>
+    <div class="hero-actions">
+      <a href="#doar" class="btn btn-white">💚 Quero Ajudar Agora</a>
+      <a href="#mural" class="btn btn-outline-white">💌 Deixar um Recado</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <span class="section-tag">A História Dela</span>
+      <h2>Por que estamos fazendo essa corrente do bem?</h2>
+      <div class="story-text" id="campanha-historia">
+        <p>
+          Tudo começou com dores fortes, enjoos constantes e crises intensas na vesícula. Após a realização de exames, foi confirmada a presença de múltiplos cálculos (<strong>colecistolitíase</strong>) e a necessidade de cirurgia de retirada da vesícula (<strong>colecistectomia</strong>).
+        </p>
+        <p>
+          A Micaela já procurou atendimento hospitalar diversas vezes onde mora e não conseguiu resolver o problema. Pelo SUS, ela está classificada como <strong>Prioridade 3</strong> na fila de espera — o que significa que, na prática, qualquer paciente que chegue em estado mais crítico (como crises agudas graves ou vomitando sangue) acaba passando na frente dela, tornando a espera longa e imprevisível.
+        </p>
+        <div class="alert-box">
+          ⚠️ <strong>Situação atual:</strong> Hoje ela está momentaneamente estável, mas <strong>entra em crise com frequência</strong> e cada novo episódio traz o risco real de evoluir para uma complicação muito mais grave.
+        </div>
+        <p>
+          Nós, amigos e colegas de trabalho, queremos muito ajudá-la a fazer essa cirurgia na rede particular o quanto antes, mas não temos condições de arcar com tudo sozinhos. Por isso criamos esta campanha solidária!
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="section-tag">Transparência Médica</span>
+      <h2>Laudos e Encaminhamentos</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">
+        Clique em qualquer documento abaixo para ampliar e conferir os exames e pedidos médicos da cirurgia.
+      </p>
+
+      <div class="docs-grid" id="docs-grid"></div>
+    </section>
+
+    <section class="card pix-highlight" id="doar">
+      <div class="no-raffle-pill">✨ Contribuição 100% Solidária (Sem sorteio ou rifa)</div>
+      <h2>Faça sua doação de qualquer valor</h2>
+      <p style="color: var(--text-muted); font-size: 0.96rem;">
+        Selecione um valor sugerido abaixo ou doe qualquer quantia que tocar seu coração. Todo o valor vai direto para a conta da Micaela.
+      </p>
+
+      <div class="amount-grid">
+        <button type="button" class="amount-chip" data-valor="R$ 15,00">R$ 15</button>
+        <button type="button" class="amount-chip" data-valor="R$ 30,00">R$ 30</button>
+        <button type="button" class="amount-chip" data-valor="R$ 50,00">R$ 50</button>
+        <button type="button" class="amount-chip" data-valor="R$ 100,00">R$ 100</button>
+      </div>
+
+      <div class="pix-box">
+        <div class="pix-row">
+          <span class="pix-label">Titular da Conta</span>
+          <span class="pix-value" id="pix-titular">Micaela Santos Freitas</span>
+        </div>
+        <div class="pix-row">
+          <span class="pix-label">Chave Pix (CPF)</span>
+          <span class="pix-value" id="pix-chave">06534033135</span>
+        </div>
+
+        <div class="pix-hint" id="pix-hint">
+          ℹ️ O botão abaixo copia a <strong>chave Pix (CPF)</strong>. No app do seu banco, basta colar a chave e digitar o valor que deseja doar.
+        </div>
+
+        <button type="button" class="btn btn-pix" id="btn-copiar-pix">
+          📋 Copiar Chave Pix
+        </button>
+        <div class="copy-feedback" id="copy-feedback"></div>
+      </div>
+    </section>
+
+    <section class="card" id="mural">
+      <span class="section-tag">Mural de Carinho</span>
+      <h2>Deixe uma mensagem de força para a Micaela</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 18px;">
+        Escreva um recado abaixo — ele aparece automaticamente no mural para ela ler e sentir o apoio de todo mundo!
+      </p>
+
+      <form id="form-recado">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-nome">Seu nome (ou deixe em branco para Anônimo)</label>
+            <input type="text" id="input-nome" class="form-control" placeholder="Ex: Colega do trabalho" maxlength="50" />
+          </div>
+          <div class="form-group">
+            <label for="input-valor">Valor doado (opcional)</label>
+            <input type="text" id="input-valor" class="form-control" placeholder="Ex: R$ 30,00" maxlength="25" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-mensagem">Seu recado para a Micaela *</label>
+          <textarea id="input-mensagem" class="form-control" rows="3" placeholder="Escreva aqui sua mensagem de carinho, oração ou força..." maxlength="280" required></textarea>
+          <div class="char-counter"><span id="char-count">0</span>/280</div>
+        </div>
+
+        <button type="submit" class="btn btn-submit">
+          💌 Publicar Recado no Mural
+        </button>
+      </form>
+
+      <div class="messages-header">
+        <h3 style="font-size: 1.1rem; font-weight: 800;">Mensagens recebidas</h3>
+        <span class="messages-count" id="messages-count">0 recados</span>
+      </div>
+
+      <div class="messages-list" id="messages-list"></div>
+    </section>
+
+  </main>
+
+  <div class="modal-backdrop" id="doc-modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Documento Médico</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" src="" alt="Documento médico ampliado" />
+      </div>
+      <div class="modal-caption" id="modal-caption"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Feito com carinho para ajudar quem precisa 🧡</p>
+    <p style="margin-top: 6px;">
+      Desenvolvido por
+      <a href="https://github.com/SAMILA-MALVEIRA" target="_blank" rel="noopener noreferrer">
+        Samila Malveira
+      </a>
+    </p>
+  </footer>
+
+  <script>
+    const CAMPANHA_CONFIG = {
+      storageKey: "recados_campanha_micaela_v1",
+      titularPix: "Micaela Santos Freitas",
+      chavePix: "06534033135",
+      documentos: [
+        {
+          titulo: "Relatório Médico — Cirurgia Geral",
+          descricao: "Encaminhamento médico (SES-DF) confirmando colecistolitíase e crises de repetição.",
+          arquivo: "relatorio-medico.jpg"
+        },
+        {
+          titulo: "Solicitação de Colecistectomia",
+          descricao: "Pedido cirúrgico emitido pelo IGESDF (CID K81) devido às crises de colecistite.",
+          arquivo: "solicitacao-cirurgia.jpg"
+        },
+        {
+          titulo: "Ultrassonografia do Abdômen Total",
+          descricao: "Laudo comprovando múltiplos cálculos na vesícula biliar.",
+          arquivo: "ultrassom.jpg"
+        }
+      ],
+      recadosIniciais: [
+        {
+          nome: "Amigos do Trabalho",
+          valor: "",
+          mensagem: "Estamos todos na torcida por você, Micaela! Vai dar tudo certo com a sua cirurgia, logo você estará 100% recuperada!",
+          data: "Campanha Solidária"
+        }
+      ]
+    };
+
+    document.getElementById("pix-titular").textContent = CAMPANHA_CONFIG.titularPix;
+    document.getElementById("pix-chave").textContent = CAMPANHA_CONFIG.chavePix;
+
+    const docsGrid = document.getElementById("docs-grid");
+    const docModal = document.getElementById("doc-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalImg = document.getElementById("modal-img");
+    const modalCaption = document.getElementById("modal-caption");
+
+    function criarPlaceholderSVG(nomeArquivo) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+        <rect width="600" height="420" fill="#1f2937"/>
+        <text x="50%" y="46%" fill="#f9fafb" font-family="sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Arquivo: ${nomeArquivo}</text>
+        <text x="50%" y="55%" fill="#9ca3af" font-family="sans-serif" font-size="15" text-anchor="middle">Salve esta foto na mesma pasta do index.html</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    CAMPANHA_CONFIG.documentos.forEach((doc) => {
+      const card = document.createElement("div");
+      card.className = "doc-card";
+      card.innerHTML = `
+        <div class="doc-thumb-wrap">
+          <img src="${doc.arquivo}" alt="${doc.titulo}" onerror="this.onerror=null;this.src='${criarPlaceholderSVG(doc.arquivo)}';" />
+          <span class="doc-zoom-badge">🔍 Ampliar</span>
+        </div>
+        <div class="doc-info">
+          <h3>${doc.titulo}</h3>
+          <p>${doc.descricao}</p>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        modalTitle.textContent = doc.titulo;
+        modalCaption.textContent = doc.descricao;
+        modalImg.src = doc.arquivo;
+        modalImg.onerror = () => {
+          modalImg.onerror = null;
+          modalImg.src = criarPlaceholderSVG(doc.arquivo);
+        };
+        docModal.classList.add("open");
+      });
+      docsGrid.appendChild(card);
+    });
+
+    document.getElementById("modal-close").addEventListener("click", () => {
+      docModal.classList.remove("open");
+    });
+    docModal.addEventListener("click", (e) => {
+      if (e.target === docModal) docModal.classList.remove("open");
+    });
+
+    const chips = document.querySelectorAll(".amount-chip");
+    const inputValor = document.getElementById("input-valor");
+    const pixHint = document.getElementById("pix-hint");
+
+    function atualizarDicaValor(valorEscolhido) {
+      if (valorEscolhido) {
+        pixHint.innerHTML = `ℹ️ Valor escolhido: <strong>${escaparHTML(valorEscolhido)}</strong>. O botão abaixo copia a <strong>chave Pix (CPF)</strong> — lembre-se de digitar <strong>${escaparHTML(valorEscolhido)}</strong> no app do seu banco.`;
+      } else {
+        pixHint.innerHTML = `ℹ️ O botão abaixo copia a <strong>chave Pix (CPF)</strong>. No app do seu banco, basta colar a chave e digitar o valor que deseja doar.`;
+      }
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        inputValor.value = chip.dataset.valor;
+        atualizarDicaValor(chip.dataset.valor);
+      });
+    });
+
+    inputValor.addEventListener("input", () => {
+      chips.forEach((c) => c.classList.remove("active"));
+      atualizarDicaValor(inputValor.value.trim());
+    });
+
+    const btnCopiarPix = document.getElementById("btn-copiar-pix");
+    const copyFeedback = document.getElementById("copy-feedback");
+
+    btnCopiarPix.addEventListener("click", async () => {
+      const valorAtual = inputValor.value.trim();
+      const textoAviso = valorAtual
+        ? `Chave Pix copiada! Lembre-se de digitar o valor escolhido (${valorAtual}) no app do seu banco.`
+        : "Chave Pix copiada! Agora é só colar no app do seu banco e digitar o valor da sua doação.";
+
+      try {
+        await navigator.clipboard.writeText(CAMPANHA_CONFIG.chavePix);
+      } catch {
+        const temp = document.createElement("input");
+        temp.value = CAMPANHA_CONFIG.chavePix;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+
+      btnCopiarPix.textContent = "✅ Chave Pix Copiada!";
+      copyFeedback.textContent = textoAviso;
+
+      setTimeout(() => {
+        btnCopiarPix.textContent = "📋 Copiar Chave Pix";
+      }, 4000);
+    });
+
+    const formRecado = document.getElementById("form-recado");
+    const inputNome = document.getElementById("input-nome");
+    const inputMensagem = document.getElementById("input-mensagem");
+    const charCount = document.getElementById("char-count");
+    const messagesList = document.getElementById("messages-list");
+    const messagesCount = document.getElementById("messages-count");
+
+    inputMensagem.addEventListener("input", () => {
+      charCount.textContent = inputMensagem.value.length;
+    });
+
+    function carregarRecados() {
+      const salvos = localStorage.getItem(CAMPANHA_CONFIG.storageKey);
+      if (salvos) {
+        try {
+          return JSON.parse(salvos);
+        } catch {
+          return [...CAMPANHA_CONFIG.recadosIniciais];
+        }
+      }
+      return [...CAMPANHA_CONFIG.recadosIniciais];
+    }
+
+    function salvarRecados(lista) {
+      localStorage.setItem(CAMPANHA_CONFIG.storageKey, JSON.stringify(lista));
+    }
+
+    function escaparHTML(texto) {
+      const div = document.createElement("div");
+      div.textContent = texto;
+      return div.innerHTML;
+    }
+
+    function renderizarRecados() {
+      const recados = carregarRecados();
+      messagesList.innerHTML = "";
+      messagesCount.textContent = `${recados.length} ${recados.length === 1 ? "recado" : "recados"}`;
+
+      recados.forEach((item) => {
+        const el = document.createElement("div");
+        el.className = "msg-item";
+        el.innerHTML = `
+          <div class="msg-top">
+            <span class="msg-author">💛 ${escaparHTML(item.nome || "Anônimo")}</span>
+            ${item.valor ? `<span class="msg-badge">Contribuiu com ${escaparHTML(item.valor)}</span>` : ""}
+          </div>
+          <div class="msg-text">${escaparHTML(item.mensagem)}</div>
+          <div class="msg-date">${escaparHTML(item.data)}</div>
+        `;
+        messagesList.appendChild(el);
+      });
+    }
+
+    formRecado.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const mensagem = inputMensagem.value.trim();
+      if (!mensagem) return;
+
+      const nome = inputNome.value.trim() || "Anônimo";
+      const valor = inputValor.value.trim();
+      const agora = new Date().toLocaleString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      const recados = carregarRecados();
+      recados.unshift({ nome, valor, mensagem, data: agora });
+      salvarRecados(recados);
+
+      inputNome.value = "";
+      inputValor.value = "";
+      inputMensagem.value = "";
+      charCount.textContent = "0";
+      chips.forEach((c) => c.classList.remove("active"));
+      atualizarDicaValor("");
+
+      renderizarRecados();
+    });
+
+    renderizarRecados();
+  </script>
+</body>
+</html>
